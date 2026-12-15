@@ -72,6 +72,8 @@ def tinyMazeSearch(problem):
     w = Directions.WEST
     return  [s, s, w, s, w, w, s, w]
 
+searchedCoords = []
+
 def depthFirstSearch(problem: SearchProblem):
     """
     Search the deepest nodes in the search tree first.
@@ -87,7 +89,29 @@ def depthFirstSearch(problem: SearchProblem):
     print("Start's successors:", problem.getSuccessors(problem.getStartState()))
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    startPos = problem.getStartState()
+    searchedCoords = [startPos]
+    start = (startPos,None,1)
+    found = depthFirstRecurse(problem,start)
+    return found
+
+def depthFirstRecurse(problem : SearchProblem,state):
+    pos = state[0]
+    dir = state[1]
+    if (problem.isGoalState(pos)):
+        return [dir]
+    else:
+        succs = problem.getSuccessors(pos)
+        for succ in succs:
+            succPos = succ[0]
+            if succPos not in searchedCoords:
+                searchedCoords.append(succPos)
+                found = depthFirstRecurse(problem, succ)
+                if found is not None:
+                    if dir is not None:
+                        found.insert(0,dir)
+                    return found
+    return None
 
 def breadthFirstSearch(problem: SearchProblem):
     """Search the shallowest nodes in the search tree first."""
