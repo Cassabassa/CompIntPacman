@@ -121,7 +121,29 @@ def breadthFirstSearch(problem: SearchProblem):
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    ucQueue = util.PriorityQueue()
+    startPos = problem.getStartState()
+    ucQueue.push((startPos, [], 0), 0)
+    foundNodes = {}
+
+    while not ucQueue.isEmpty():
+        state, actions, cost = ucQueue.pop()
+        if state in foundNodes and cost > foundNodes[state]:
+            continue
+        foundNodes[state] = cost
+
+        if problem.isGoalState(state):
+            return actions
+
+        for successor, newAction, stepCost in problem.getSuccessors(state):
+            newCost = cost + stepCost
+
+            if successor not in foundNodes or newCost < foundNodes[successor]:
+                updatedActions = actions + [newAction]
+
+                ucQueue.push((successor, updatedActions, newCost), newCost)
+
+    return []
 
 def nullHeuristic(state, problem=None):
     """
@@ -133,7 +155,36 @@ def nullHeuristic(state, problem=None):
 def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
     """Search the node that has the lowest combined cost and heuristic first."""
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    aStarQueue = util.PriorityQueue()
+    startPos = problem.getStartState()
+    startHeuristic = heuristic(startPos, problem)
+
+    aStarQueue. push((startPos, [], 0), startHeuristic)
+    foundNodes = {}
+    
+    while not aStarQueue.isEmpty():
+        state, actions, cost = aStarQueue.pop()
+        if state in foundNodes and cost > foundNodes[state]:
+            continue
+        foundNodes[state] = cost
+
+        if problem.isGoalState(state):
+            return actions
+
+        for successor, newAction, stepCost in problem.getSuccessors(state):
+            newCost = cost + stepCost
+
+            if successor not in foundNodes or newCost < foundNodes[successor]:
+                updatedActions = actions + [newAction]
+
+                newHeuristic = heuristic(successor, problem)
+
+                bestValue = newCost + newHeuristic
+
+                aStarQueue.push((successor, updatedActions, newCost), bestValue)
+
+    return []
+
 
 
 # Abbreviations
