@@ -121,11 +121,18 @@ def breadthFirstSearch(problem: SearchProblem):
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
     "*** YOUR CODE HERE ***"
+
+    """Create a priority queue to keep checking the next cheapest option"""
     ucQueue = util.PriorityQueue()
     startPos = problem.getStartState()
+
+    """Set the starting node of the priority queue"""
     ucQueue.push((startPos, [], 0), 0)
+    
+    """Keep track of all the nodes that have been found and the cheapest cost to get to them"""
     foundNodes = {}
 
+    """Loop through the queue to find the cheapest route"""
     while not ucQueue.isEmpty():
         state, actions, cost = ucQueue.pop()
         if state in foundNodes and cost > foundNodes[state]:
@@ -135,6 +142,7 @@ def uniformCostSearch(problem: SearchProblem):
         if problem.isGoalState(state):
             return actions
 
+        """Check to see if there are any extra actions that can be taken"""
         for successor, newAction, stepCost in problem.getSuccessors(state):
             newCost = cost + stepCost
 
@@ -142,7 +150,8 @@ def uniformCostSearch(problem: SearchProblem):
                 updatedActions = actions + [newAction]
 
                 ucQueue.push((successor, updatedActions, newCost), newCost)
-
+    
+    """Return an empty list if nothing is found"""
     return []
 
 def nullHeuristic(state, problem=None):
@@ -155,13 +164,19 @@ def nullHeuristic(state, problem=None):
 def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
     """Search the node that has the lowest combined cost and heuristic first."""
     "*** YOUR CODE HERE ***"
+
+    """Create a priority queue to keep checking the next cheapest option"""
     aStarQueue = util.PriorityQueue()
     startPos = problem.getStartState()
     startHeuristic = heuristic(startPos, problem)
 
+    """Set the starting node of the priority queue"""
     aStarQueue. push((startPos, [], 0), startHeuristic)
+
+    """Keep track of all the nodes that have been found and the cheapest cost to get to them"""
     foundNodes = {}
-    
+
+    """Loop through the queue to find the cheapest expected route"""
     while not aStarQueue.isEmpty():
         state, actions, cost = aStarQueue.pop()
         if state in foundNodes and cost > foundNodes[state]:
@@ -170,19 +185,22 @@ def aStarSearch(problem: SearchProblem, heuristic=nullHeuristic):
 
         if problem.isGoalState(state):
             return actions
-
+        
+        """Check to see if there are any extra actions that can be taken"""
         for successor, newAction, stepCost in problem.getSuccessors(state):
             newCost = cost + stepCost
 
             if successor not in foundNodes or newCost < foundNodes[successor]:
                 updatedActions = actions + [newAction]
 
+                """Calculate the expected value of the following using the distance to the finish and the cost to the start"""
                 newHeuristic = heuristic(successor, problem)
 
                 bestValue = newCost + newHeuristic
 
                 aStarQueue.push((successor, updatedActions, newCost), bestValue)
 
+    """Return an empty list if nothing is found"""
     return []
 
 
