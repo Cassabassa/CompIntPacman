@@ -95,7 +95,7 @@ def depthFirstSearch(problem: SearchProblem):
     found = depthFirstRecurse(problem,start)
     return found
 
-def depthFirstRecurse(problem : SearchProblem,state):
+def depthFirstRecurse(problem : SearchProblem, state):
     pos = state[0]
     dir = state[1]
     if (problem.isGoalState(pos)):
@@ -115,8 +115,25 @@ def depthFirstRecurse(problem : SearchProblem,state):
 
 def breadthFirstSearch(problem: SearchProblem):
     """Search the shallowest nodes in the search tree first."""
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+
+    startPos = problem.getStartState()
+    bfsQueue = util.Queue()
+    searchedCoords = [startPos]
+    bfsQueue.push((startPos, []))
+
+    while not bfsQueue.isEmpty():
+        state, actions = bfsQueue.pop()
+
+        if problem.isGoalState(state):
+            return actions
+        
+        for successor, newAction, cost in problem.getSuccessors(state):
+            if successor not in searchedCoords:
+                searchedCoords.append(successor)
+                updatedActions = actions + [newAction]
+                bfsQueue.push((successor, updatedActions))
+    return []
+
 
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
