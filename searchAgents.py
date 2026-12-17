@@ -301,14 +301,20 @@ class CornersProblem(search.SearchProblem):
         space)
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return (self.startingPosition, ((-1, -1), (-1, -1), (-1, -1), (-1, -1)))
 
     def isGoalState(self, state: Any):
         """
         Returns whether this search state is a goal state of the problem.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+
+        visitedCorners = state[1]
+
+        for currentCorners in visitedCorners:
+            if currentCorners == (-1,-1):
+                return False
+        return True
 
     def getSuccessors(self, state: Any):
         """
@@ -331,6 +337,30 @@ class CornersProblem(search.SearchProblem):
             #   hitsWall = self.walls[nextx][nexty]
 
             "*** YOUR CODE HERE ***"
+            x,y = state[0]
+            newCorners = state[1]
+            (one, two, three, four) = newCorners
+            dx, dy = Actions.directionToVector(action)
+            nextx, nexty = int(x + dx), int(y + dy)
+            newPos = (nextx, nexty)
+            hitsWall = self.walls[nextx][nexty]
+
+            if not hitsWall:
+                for corner in self.corners:
+                    if not newPos == corner:
+                        continue
+                    else:
+                        if one == (-1, -1) or one == newPos:
+                            newCorners = (newPos, two, three, four)
+                        elif two == (-1, -1) or two == newPos:
+                            newCorners = (one, newPos, three, four)
+                        elif three == (-1, -1) or three == newPos:
+                            newCorners = (one, two, newPos, four)
+                        elif four == (-1, -1) or four == newPos:
+                            newCorners = (one, two, three, newPos)
+
+                newState = (newPos, newCorners)
+                successors.append((newState, action, 1))
 
         self._expanded += 1 # DO NOT CHANGE
         return successors
