@@ -460,7 +460,17 @@ def foodHeuristic(state: Tuple[Tuple, List[List]], problem: FoodSearchProblem):
     """
     position, foodGrid = state
     "*** YOUR CODE HERE ***"
-    return 0
+    foodgrid = state[1]
+    pacPos = state[0]
+    foods = foodgrid.asList()
+    lowest = None
+    for food in foods:
+        distance = mazeDistance(pacPos, food, state)
+        if lowest == None:
+            lowest = distance
+        else:
+            lowest = min(lowest,distance)
+    return lowest
 
 class ClosestDotSearchAgent(SearchAgent):
     "Search for all food using a sequence of searches"
