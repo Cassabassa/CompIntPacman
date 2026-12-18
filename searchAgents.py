@@ -294,6 +294,7 @@ class CornersProblem(search.SearchProblem):
         # Please add any code here which you would like to use
         # in initializing the problem
         "*** YOUR CODE HERE ***"
+        self.startingGameState = startingGameState
 
     def getStartState(self):
         """
@@ -308,7 +309,6 @@ class CornersProblem(search.SearchProblem):
         Returns whether this search state is a goal state of the problem.
         """
         "*** YOUR CODE HERE ***"
-
         visitedCorners = state[1]
 
         for currentCorners in visitedCorners:
@@ -326,7 +326,6 @@ class CornersProblem(search.SearchProblem):
             state, 'action' is the action required to get there, and 'stepCost'
             is the incremental cost of expanding to that successor
         """
-
         successors = []
         for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
             # Add a successor state to the successor list if the action is legal
@@ -364,7 +363,7 @@ class CornersProblem(search.SearchProblem):
 
         self._expanded += 1 # DO NOT CHANGE
         return successors
-
+        
     def getCostOfActions(self, actions):
         """
         Returns the cost of a particular sequence of actions.  If those actions
@@ -396,7 +395,32 @@ def cornersHeuristic(state: Any, problem: CornersProblem):
     walls = problem.walls # These are the walls of the maze, as a Grid (game.py)
 
     "*** YOUR CODE HERE ***"
-    return 0 # Default to trivial solution
+    position, visitedCorners = state
+
+    remainingCorners = []
+    for corner in problem.corners:
+        if corner not in visitedCorners:
+            remainingCorners.append(corner)
+
+    # we start with getting the current position and corners left to visit
+
+    # early exit if no corners are left to visit
+    if not remainingCorners:
+        return 0
+
+    # the manhattan distance to each corner
+    distances = []
+
+    # for each corner calculate the manhattan distance
+    for corner in remainingCorners:
+        distance = (
+            abs(position[0] - corner[0]) +
+            abs(position[1] - corner[1])
+        )
+        distances.append(distance)
+
+    # return the largest distance because Pacman has to travel by atleast that much 
+    return max(distances)
 
 class AStarCornersAgent(SearchAgent):
     "A SearchAgent for FoodSearchProblem using A* and your foodHeuristic"
@@ -490,16 +514,16 @@ def foodHeuristic(state: Tuple[Tuple, List[List]], problem: FoodSearchProblem):
     """
     position, foodGrid = state
     "*** YOUR CODE HERE ***"
-    foodgrid = state[1]
-    pacPos = state[0]
-    foods = foodgrid.asList()
+    foods = foodGrid.asList()
     lowest = None
     for food in foods:
-        distance = mazeDistance(pacPos, food, state)
+        distance = abs(position[0]-food[0])+abs(position[1]-food[1])
         if lowest == None:
             lowest = distance
         else:
-            lowest = min(lowest,distance)
+            lowest = max(lowest,distance)
+    if lowest is None:
+        return 0
     return lowest
 
 class ClosestDotSearchAgent(SearchAgent):

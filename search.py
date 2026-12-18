@@ -92,25 +92,29 @@ def depthFirstSearch(problem: SearchProblem):
     startPos = problem.getStartState()
     searchedCoords = [startPos]
     start = (startPos,None,1)
-    found = depthFirstRecurse(problem,start)
+    found = depthFirstRecurse(problem,start,[])
+    if found is None:
+        return []
     return found
 
-def depthFirstRecurse(problem : SearchProblem, state):
+def depthFirstRecurse(problem : SearchProblem, state, searchedCoords : list):
     pos = state[0]
     dir = state[1]
-    if (problem.isGoalState(pos)):
-        return [dir]
-    else:
+    if pos not in searchedCoords:
+        searchedCoords.append(pos)
+        if problem.isGoalState(pos):
+            if dir is None:
+                return []
+            else:
+                return [dir]
         succs = problem.getSuccessors(pos)
         for succ in succs:
             succPos = succ[0]
-            if succPos not in searchedCoords:
-                searchedCoords.append(succPos)
-                found = depthFirstRecurse(problem, succ)
-                if found is not None:
-                    if dir is not None:
-                        found.insert(0,dir)
-                    return found
+            found = depthFirstRecurse(problem,succ,searchedCoords)
+            if found is not None:
+                if dir is not None:
+                    found.insert(0,dir)
+                return found
     return None
 
 def breadthFirstSearch(problem: SearchProblem):
