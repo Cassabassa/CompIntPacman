@@ -134,11 +134,13 @@ def depthFirstRecurse(problem : SearchProblem, state, searchedCoords : list):
 def breadthFirstSearch(problem: SearchProblem):
     """Search the shallowest nodes in the search tree first."""
 
+    #create the initial queue and add the starting position to it
     startPos = problem.getStartState()
     bfsQueue = util.Queue()
     searchedCoords = [startPos]
     bfsQueue.push((startPos, []))
 
+    #loop through the queue until it is empty or a solution is found
     while not bfsQueue.isEmpty():
         state, actions = bfsQueue.pop()
 

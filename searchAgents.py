@@ -309,6 +309,8 @@ class CornersProblem(search.SearchProblem):
         Returns whether this search state is a goal state of the problem.
         """
         "*** YOUR CODE HERE ***"
+
+        #checks whether the current state is the goal state by checking if all corners have been visited
         visitedCorners = state[1]
 
         for currentCorners in visitedCorners:
@@ -336,6 +338,8 @@ class CornersProblem(search.SearchProblem):
             #   hitsWall = self.walls[nextx][nexty]
 
             "*** YOUR CODE HERE ***"
+
+            # get the current position and corners from the state
             x,y = state[0]
             newCorners = state[1]
             (one, two, three, four) = newCorners
@@ -344,6 +348,7 @@ class CornersProblem(search.SearchProblem):
             newPos = (nextx, nexty)
             hitsWall = self.walls[nextx][nexty]
 
+            # check if the new position is a wall, if not check if it is a corner and update the corners accordingly
             if not hitsWall:
                 for corner in self.corners:
                     if not newPos == corner:
