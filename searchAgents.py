@@ -397,29 +397,23 @@ def cornersHeuristic(state: Any, problem: CornersProblem):
     "*** YOUR CODE HERE ***"
     position, visitedCorners = state
 
+    #get the corners that pacman still has to visit
     remainingCorners = []
     for corner in problem.corners:
         if corner not in visitedCorners:
             remainingCorners.append(corner)
 
-    # we start with getting the current position and corners left to visit
-
-    # early exit if no corners are left to visit
+    #if all corners are done return
     if not remainingCorners:
         return 0
 
-    # the manhattan distance to each corner
+    # calculate the manhattan distance between pacman and the corners
     distances = []
-
-    # for each corner calculate the manhattan distance
     for corner in remainingCorners:
-        distance = (
-            abs(position[0] - corner[0]) +
-            abs(position[1] - corner[1])
-        )
+        distance = ( abs(position[0] - corner[0]) + abs(position[1] - corner[1]) )
         distances.append(distance)
 
-    # return the largest distance because Pacman has to travel by atleast that much 
+    #return the largest distance, becasue that is the upper limit of the total cost
     return max(distances)
 
 class AStarCornersAgent(SearchAgent):
@@ -514,17 +508,24 @@ def foodHeuristic(state: Tuple[Tuple, List[List]], problem: FoodSearchProblem):
     """
     position, foodGrid = state
     "*** YOUR CODE HERE ***"
+    
     foods = foodGrid.asList()
-    lowest = None
+    highest = None
+
+    #calculate the manhattan distance between pacman and the food
     for food in foods:
         distance = abs(position[0]-food[0])+abs(position[1]-food[1])
-        if lowest == None:
-            lowest = distance
+
+        #record the highest cost seen so far
+        if highest == None:
+            highest = distance
         else:
-            lowest = max(lowest,distance)
-    if lowest is None:
+            highest = max(highest,distance)
+
+    # return the highest found cost
+    if highest is None:
         return 0
-    return lowest
+    return highest
 
 class ClosestDotSearchAgent(SearchAgent):
     "Search for all food using a sequence of searches"

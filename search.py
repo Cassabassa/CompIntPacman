@@ -90,31 +90,45 @@ def depthFirstSearch(problem: SearchProblem):
     """
     "*** YOUR CODE HERE ***"
     startPos = problem.getStartState()
-    searchedCoords = [startPos]
+
+    # make the starting triple to give to the recursive function
     start = (startPos,None,1)
     found = depthFirstRecurse(problem,start,[])
+
+    #return result
     if found is None:
         return []
     return found
 
 def depthFirstRecurse(problem : SearchProblem, state, searchedCoords : list):
+    #get the position and direction
     pos = state[0]
     dir = state[1]
+
+    #check if node has been searched, if not add it to the list
     if pos not in searchedCoords:
         searchedCoords.append(pos)
+
+        #check if this is the goal state
         if problem.isGoalState(pos):
             if dir is None:
                 return []
             else:
                 return [dir]
+
+        #call recursivley for succesors
         succs = problem.getSuccessors(pos)
         for succ in succs:
             succPos = succ[0]
             found = depthFirstRecurse(problem,succ,searchedCoords)
+
+            #if succesor found answer return it
             if found is not None:
                 if dir is not None:
                     found.insert(0,dir)
                 return found
+
+    # return nothing, if nothing was found
     return None
 
 def breadthFirstSearch(problem: SearchProblem):
